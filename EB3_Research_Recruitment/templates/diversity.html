@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Diversity</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/DivStyle.css') }}">
+    <style>
+        .navbar
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbrand">
+            LOGO
+        </div>
+        <div class="navright">
+            <nav class="navlinks">
+                <a >My Studies</a>
+                <a href="#">Create Study</a>
+                <a href="#">Applications</a>
+                <a href="#">Messages</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <a href="">&lsaquo;Memory and ageing study</a>
+        <div>
+            <div>
+                <h1>Diversity</h1>
+                <p>An overview of who has applied (anonymous)</p>
+                <p class="warningtext">Groups with fewer than 5 people are hidden so no one can be singled out.</p>
+            </div>
+            <div class="dashboardlayout">
+                <div class="chartsgrid">
+                    <div class="card">
+                        <h2>Age</h2>
+                        <div class="verticalchart">
+                            {% for ageInfo in Rec[0] %}
+                                <div class="VertCol">
+                                    {% if ageInfo[1]==0 %}
+                                        <span class="ChartValue" style="writing-mode:vertical-lr;">Hidden (>5)</span>
+                                    {%else%}
+                                        <span class="ChartValue" style="">{{ageInfo[1]}}%</span>
+                                    {%endif%}
+                                    <div class="VertBar" style="height:{{ageInfo[1]*4}}px;"> </div>
+                                    <div class="ChartLabel">{{ageInfo[0]}}</div>
+                                </div>
+                             {% endfor%}
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h2>Gender</h2>
+                        <div class="horizontalchart"></div>
+                            {%for GenderInfo in Rec[1]%}
+                                <div class="horizrow">
+                                    <span class="ChartLabel">{{GenderInfo[0]}} </span>
+                                    <div class="horizBarWrap">
+                                        <div class="horizBar" style="width: {{GenderInfo[1]*2}}%;"></div>
+                                            {% if GenderInfo[1]==0 %}
+                                            <span class="ChartValue">Hidden (fewer than 5)</span>
+                                            {%else%}
+                                            <span class="ChartValue">{{GenderInfo[1]}}%</span>
+                                            {%endif%}
+                                    </div>
+                                </div>
+                            {%endfor%}
+                    </div>
+                    <div class="card">
+                        <h2>Ethnicity</h2>
+                            <div class="verticalchart">
+                                {% for EthnicityInfo in Rec[2] %}
+                                    <div class="VertCol">
+                                    {% if EthnicityInfo[1]==0 %}
+                                        <span class="ChartValue" style="writing-mode:vertical-lr;">Hidden (>5)</span>
+                                    {%else%}
+                                        <span class="ChartValue" style="">{{EthnicityInfo[1]}}%</span>
+                                    {%endif%}
+                                        <div class="VertBar" style="height:{{EthnicityInfo[1]*4}}px;"> </div>
+                                        <div class="ChartLabel">{{EthnicityInfo[0]}}</div>
+                                    </div>
+                                 {% endfor%}
+                            </div>
+                    </div>
+                    <div class="card">
+                        <h2>Area</h2>
+                            <div class="horizontalchart"></div>
+                                {%for AreaInfo in Rec[3]%}
+                                    <div class="horizrow">
+                                        <span class="ChartLabel">{{AreaInfo[0]}} </span>
+                                        <div class="horizBarWrap">
+                                            <div class="horizBar" style="width: {{AreaInfo[1]*2}}%;"></div>
+                                            {% if AreaInfo[1]==0 %}
+                                            <span class="ChartValue">Hidden (fewer than 5)</span>
+                                            {%else%}
+                                            <span class="ChartValue">{{AreaInfo[1]}}%</span>
+                                            {%endif%}
+                                        </div>
+                                    </div>
+                            {%endfor%}
+                    </div>
+                </div>
+                <div class="card" style="height:100%">
+                        <h2>How balanced is your sampling?</h2>
+                        <span class="ChartLabel" style="margin-left:1rem;">Compared with local population aged 50+<br></span>
+                        <span style="font-size: 1rem; color:maroon;margin-left:1rem;">Under represented </span>
+                        <div style="font-size: 1.2rem; background-color:khaki;margin:1rem; padding:0.4rem">
+                            <div>
+                            <span class="ChartValue" style="margin:0.5rem"> Aged 75+ <br></span>
+                            <span class="ChartLabel" style="margin:0.5rem">10% of applicants, about 25% locally</span>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

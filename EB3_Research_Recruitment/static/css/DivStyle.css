@@ -1,0 +1,131 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background-color: #f4f6f9;
+    color: #222;
+}
+h2{
+margin-left:1rem;
+}
+.dashboardlayout{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:1.25rem;
+    align-items: start;
+}
+.chartsgrid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:1.25rem;
+}
+
+.verticalchart{
+    display:flex;
+    flex-direction:row;
+    align-items:flex-end;
+    justify-content:space-around;
+    height:160px;
+    }
+.horizontalchart{
+    display:flex;
+    flex-direction:column;
+    gap:0.9rem;
+    }
+.card{
+    background-color: #ffffff;
+    border-radius: 5px 5px 5px 5px;
+
+}
+.warningtext{
+    color:#4e77a1;
+    background-color:#e9f2fb;
+}
+
+.navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0 2.5rem;
+    height: 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbrand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.navright{
+    display:flex;
+    align-items:center;
+    gap:1.75rem;
+    height:100%;
+}
+.navlinks{
+    display:flex;
+    gap:1.75rem;
+    align-items:left;
+
+}
+.navbar h1 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+.VertBar{
+    width:40px;
+    max-height: 125px;
+    background-color: #9cc3e4;
+    border-radius: 5px 5px 0 0;
+}
+.horizBar{
+    height:20px;
+    max-width:80%;
+    background-color: #96c0e6;
+    border-radius:5px;
+}
+.horizBarWrap{
+    display:flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+.VertCol{
+    flex:1;
+    display: flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-end;
+    height:100%
+}
+.horizrow{
+    display:grid;
+    grid-template-columns:110px 1fr;
+    align-items: center;
+    gap:0.75rem;
+    min-height:26px
+}
+.ChartValue{
+    font-size:0.8rem;
+    font-weight:700;
+    color:#1e293b;
+    margin-bottom: 0.35rem;
+}
+.ChartLabel{
+    font-size: 0.78rem;
+    color: #64748b;
+    margin-top: 0.5rem;
+    text-align: center;
+}
+
+
+.container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    background-color:#f4f9fd;
+}
