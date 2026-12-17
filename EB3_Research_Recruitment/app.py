@@ -17,7 +17,7 @@ def search_participants():
     
 
     # this is for simulation (choosing which user type)
-    current_user_id = 2
+    current_user_id = 1
     user = conn.execute("SELECT * FROM users WHERE user_id = ?", (current_user_id,)).fetchone()
 
     #role and verification gate

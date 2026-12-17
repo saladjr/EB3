@@ -10,9 +10,10 @@ def seed():
     cursor.execute("PRAGMA foreign_keys = ON;")
 
     cursor.executescript("""
-        DROP TABLE IF EXISTS participant_profiles;
-        DROP TABLE IF EXISTS users;
-
+            DROP TABLE IF EXISTS study_participants;
+            DROP TABLE IF EXISTS studies;
+            DROP TABLE IF EXISTS participant_profiles;
+            DROP TABLE IF EXISTS users;
         CREATE TABLE users (
             user_id INTEGER PRIMARY KEY AUTOINCREMENT,
             email TEXT UNIQUE NOT NULL,
@@ -31,7 +32,31 @@ def seed():
             is_searchable INTEGER DEFAULT 1,
             FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
         );
+        CREATE TABLE studies (
+            study_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            researcher_id INTEGER NOT NULL,
+            title TEXT NOT NULL,
+            description TEXT,
+            payment_per_session REAL NOT NULL DEFAULT 10.0,
+            currency_symbol TEXT NOT NULL DEFAULT '£',
+            FOREIGN KEY (researcher_id) REFERENCES users(user_id) ON DELETE CASCADE
+        );
+        CREATE TABLE study_participants (
+            enrollment_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            study_id INTEGER NOT NULL,
+            user_id INTEGER NOT NULL,
+            status TEXT NOT NULL DEFAULT 'participating' CHECK(status IN ('participating', 'left')),
+            completed_sessions INTEGER NOT NULL DEFAULT 0,
+            remaining_sessions INTEGER NOT NULL DEFAULT 1,
+            data_choice TEXT CHECK(data_choice IN ('keep', 'delete') OR data_choice IS NULL),
+            withdrawal_reason TEXT,
+            withdrawn_at TEXT,
+            UNIQUE(study_id, user_id),
+            FOREIGN KEY (study_id) REFERENCES studies(study_id) ON DELETE CASCADE,
+            FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+        );
     """)
+
 
     # Inserting users
     users = [
@@ -86,6 +111,39 @@ def seed():
         INSERT INTO participant_profiles (user_id, age, gender,ethnicity, location, eligibility_tags, is_searchable)
         VALUES (?, ?, ?, ?, ?, ?, ?);
     """, profiles)
+
+
+    studies = [
+        (1, 1, "Memory and ageing study", "Longitudinal memory tasks for adults over 50.", 10.0, "£"),
+        (2, 1, "Sleep patterns & daily focus", "Two-week sleep diary and attention check-ins.", 12.5, "£"),
+        (3, 1, "Everyday decision-making survey", "Online cognitive decision-making tasks.", 15.0, "£"),
+    ]
+    cursor.executemany(
+        """
+        INSERT INTO studies (study_id, researcher_id, title, description, payment_per_session, currency_symbol)
+        VALUES (?, ?, ?, ?, ?, ?);
+        """,
+        studies,
+    )
+    enrollments = [
+        # Participant user_id = 2 (p1@example.com) actively participating in 3 studies
+        (1, 2, "participating", 1, 2, None, None, None),
+        (2, 2, "participating", 2, 3, None, None, None),
+        (3, 2, "participating", 0, 1, None, None, None),
+        # Additional participants across studies
+        (1, 3, "participating", 2, 1, None, None, None),
+        (1, 4, "left", 1, 0, "keep", "I no longer have enough time", "2026-11-14T10:30:00Z"),
+        (2, 5, "participating", 1, 4, None, None, None),
+        (3, 6, "left", 0, 0, "delete", "Prefer not to say", "2026-12-01T15:12:00Z"),
+    ]
+    cursor.executemany(
+        """
+        INSERT INTO study_participants
+            (study_id, user_id, status, completed_sessions, remaining_sessions, data_choice, withdrawal_reason, withdrawn_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+        """,
+        enrollments,
+    )
 
     conn.commit()
     conn.close()
